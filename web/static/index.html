@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday let leads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/vendor/MarkerCluster.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>Holiday let leads</h1>
+    <p id="scope">Loading leads…</p>
+  </div>
+  <button id="export" class="btn primary" type="button">Export CSV</button>
+</header>
+
+<main class="shell">
+  <section class="side" aria-label="Leads">
+    <form class="filters" id="filters" onsubmit="return false">
+      <input id="q" type="search" placeholder="Search by name or town" aria-label="Search by name or town">
+      <div class="row">
+        <select id="category" aria-label="Type of place"><option value="">All types</option></select>
+        <select id="status" aria-label="Lead status"><option value="">Any status</option></select>
+      </div>
+      <label class="range">
+        <span>Within <output id="distOut">80</output> miles</span>
+        <input id="dist" type="range" min="5" max="80" step="5" value="80">
+      </label>
+      <fieldset class="has">
+        <legend>Only show leads with</legend>
+        <label><input type="checkbox" id="hasPhone"> Phone</label>
+        <label><input type="checkbox" id="hasEmail"> Email</label>
+        <label><input type="checkbox" id="hasAirbnb"> Airbnb link</label>
+        <label><input type="checkbox" id="hideBnb"> Hide B&amp;Bs</label>
+      </fieldset>
+      <div class="row sortrow">
+        <span id="count" class="count"></span>
+        <select id="sort" aria-label="Sort by">
+          <option value="distance">Nearest first</option>
+          <option value="reviews">Most reviews</option>
+          <option value="rating">Highest rated</option>
+          <option value="name">A to Z</option>
+        </select>
+      </div>
+    </form>
+    <ol id="list" class="list"></ol>
+
+    <article id="detail" class="detail" hidden aria-live="polite"></article>
+  </section>
+
+  <section class="mapwrap" aria-label="Map">
+    <div id="map"></div>
+  </section>
+</main>
+
+<dialog id="pecr">
+  <form method="dialog">
+    <h2>Some emails may need consent first</h2>
+    <p id="pecrText"></p>
+    <p class="fine">UK PECR rules let you email limited companies with an opt-out, but sole traders and partnerships count as individuals and need to have agreed first. Phone numbers should also be checked against the TPS.</p>
+    <div class="actions">
+      <button value="without" class="btn primary">Export without those emails</button>
+      <button value="with" class="btn">Include all emails</button>
+      <button value="cancel" class="btn quiet">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/vendor/leaflet.markercluster.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
